@@ -1,0 +1,78 @@
+default_install_hook_types:
+    -   pre-push
+    -   pre-commit
+    -   commit-msg
+
+repos:
+    -   repo: https://github.com/pre-commit/pre-commit-hooks
+        rev: v5.0.0
+        hooks:
+        -   id: end-of-file-fixer
+            name: ↙️ python · add line at the end of files
+            types: [python]
+            stages: [pre-commit]
+        -   id: trailing-whitespace
+            name: ✂️ python · remove trailing whitespaces
+            types: [python]
+            stages: [pre-commit]
+        -   id: check-yaml
+            name: 📄 yaml · check syntax
+            types: [yaml]
+            stages: [pre-commit]
+        -   id: check-added-large-files
+            name: 🏋️ files · check large files
+            args: ['--maxkb=1200']
+            stages: [pre-commit]
+        -   id: check-toml
+            name: ⚙️ toml · check syntax
+            types: [toml]
+            stages: [pre-commit]
+        -   id: check-shebang-scripts-are-executable
+            name: 🐚 shell · check scripts are executable
+            stages: [pre-commit]
+        -   id: detect-private-key
+            name: 🔑 security · check if there are private keys
+            stages: [pre-commit]
+
+    -   repo: https://github.com/commitizen-tools/commitizen
+        rev: v4.4.1
+        hooks:
+        -   id: commitizen
+            name: 💬 commit · check standard (conventional commits)
+            stages: [commit-msg]
+
+    -   repo: local
+        hooks:
+        -   id: ruff-format
+            name: 🎨 python · run ruff formatter
+            description: Run ruff formatter
+            language: system
+            entry: uvx nox -s formating --
+            types: [ python ]
+            stages: [ pre-commit ]
+        -   id: ruff-check
+            name: ⚡ python · run ruff linter
+            description: Run ruff linter
+            language: system
+            entry: uvx nox -s linting-3.14 --
+            types: [python]
+            stages: [pre-commit]
+#        -   id: typing
+#            name: 🧩 python · run mypy type checker
+#            description: Run mypy type checker
+#            language: system
+#            entry: uvx nox -s typing-3.13 --
+#            pass_filenames: false
+#            types: [python]
+#            stages: [pre-commit]
+
+    -   repo: local
+        hooks:
+        -   id: pytest
+            name: 🧪 python · pytest
+            description: Run pytest
+            language: system
+            entry: uvx nox -s testing-3.13
+            pass_filenames: false
+            types: [python]
+            stages: [pre-push]

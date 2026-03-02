@@ -1,0 +1,53 @@
+[project]
+name = "git-evidencer"
+version = "0.1.0"
+description = "Git Evidencer: Generate PNG snapshots of git reports."
+readme = "README.md"
+authors = [
+    { name = "Óscar García", email = "oscar.garcia@basetis.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pillow>=11.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "ruff",
+]
+testing = [
+    "pytest>=9.0.1",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+]
+version = [
+    "commitizen",
+]
+
+[project.scripts]
+git-evidencer = "git_evidencer.script.cli:main"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_scheme = "semver2"
+version_provider = "uv"
+update_changelog_on_bump = true
+bump_message = """
+bump: $current_version → $new_version
+"""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src --cov-report=term-missing --cov-fail-under=40"
+pythonpath = ["src"]
+
+[tool.coverage.run]
+omit = [
+  "src/git_evidencer/script/cli.py",
+]
